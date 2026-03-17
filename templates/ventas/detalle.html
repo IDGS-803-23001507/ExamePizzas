@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block container %}
+<div class="max-w-6xl mx-auto mt-26 px-6 font-sans"> 
+
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-wide mb-8 text-gray-900 dark:text-white">
+        Detalles de la Venta
+    </h1>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      
+        <div class="md:col-span-1 space-y-6">
+          
+            
+            <div class="bg-gradient-to-br from-blue-600 to-cyan-500 text-white rounded-3xl p-6 shadow-xl space-y-4">
+
+                <div>
+                    <p class="text-sm text-blue-200">Pedido</p>
+                    <h2 class="text-3xl font-extrabold tracking-wide">
+                        #{{ pedido.id_pedido }}
+                    </h2>
+                </div>
+
+                <div class="border-t border-blue-300/40 pt-4 space-y-2 text-sm">
+                    <p><span class="opacity-70">Cliente:</span> {{ pedido.cliente.nombre }}</p>
+                    <p><span class="opacity-70">Fecha:</span> {{ pedido.fecha }}</p>
+                </div>
+
+                <a href="{{ url_for('ventas.indexVentas') }}"
+                   class="inline-block mt-4 w-full text-center bg-white text-blue-600 font-semibold py-2.5 rounded-xl hover:bg-blue-50 transition shadow">
+                    Cerrar
+                </a>
+
+            </div>
+
+            <!-- TOTAL -->
+            <div class="bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-3xl p-6 shadow-lg">
+                <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">
+                    Total
+                </p>
+                <p class="text-4xl font-black text-green-500">
+                    ${{ "%.2f"|format(pedido.total) }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- PANEL DERECHO (DETALLES) -->
+        <div class="md:col-span-2">
+
+            <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+
+                <table class="w-full text-sm text-left text-gray-700 dark:text-gray-300">
+                    <!-- HEAD -->
+                    <thead class="text-sm text-gray-500 bg-neutral-secondary-soft border-b rounded-base border-default">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 font-medium">Producto</th>
+                            <th scope="col" class="px-6 py-3 font-medium text-center">Cantidad</th>
+                            <th scope="col" class="px-6 py-3 font-medium text-right">Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <!-- BODY -->
+                    <tbody>
+                        {% for d in detalles %}
+                        <tr class="bg-neutral-primary border-b border-default hover:bg-blue-50/40 dark:hover:bg-gray-700/40 transition">
+
+                            <th scope="row" class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+                                {{ d.pizza.tamano }} <span class="text-gray-500">{{ d.pizza.ingredientes }}</span>
+                            </th>
+
+                            <td class="px-6 py-4 text-center font-medium">
+                                {{ d.cantidad }}
+                            </td>
+
+                            <td class="px-6 py-4 text-right font-bold text-gray-900 dark:text-white">
+                                ${{ "%.2f"|format(d.subtotal) }}
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
