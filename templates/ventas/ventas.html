@@ -4,7 +4,7 @@
 {% block container %}
 <div class="max-w-5xl mx-auto px-6 py-12 space-y-16">
 
-    <!-- HEADER -->
+
     <div class="space-y-2">
         <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Historial de Ventas
@@ -14,10 +14,8 @@
         </p>
     </div>
 
-    <!-- FILTROS -->
     <div class="flex flex-col md:flex-row gap-8 border-b pb-8 dark:border-gray-700">
 
-        <!-- DIA -->
         <form method="POST" class="flex-1 space-y-3" novalidate>
             {{ form_dia.csrf_token }}
             <label class="text-xs uppercase tracking-widest text-gray-400">
@@ -32,7 +30,7 @@
             </div>
         </form>
 
-        <!-- MES -->
+
         <form method="POST" class="flex-1 space-y-3" novalidate>
             {{ form_mes.csrf_token }}
             <label class="text-xs uppercase tracking-widest text-gray-400">
@@ -49,10 +47,9 @@
 
     </div>
 
-    <!-- TIMELINE -->
+
     <div class="relative">
 
-        <!-- LINEA -->
         <div class="absolute left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-gray-300 via-gray-200 to-transparent dark:from-gray-600 dark:via-gray-700"></div>
 
         {% if ventas %}
@@ -61,15 +58,15 @@
             {% for venta in ventas %}
             <div class="relative pl-12 group">
 
-                <!-- PUNTO -->
+     
                 <div class="absolute left-0 top-2 w-8 h-8 rounded-full bg-white dark:bg-gray-800 border-4 border-gray-900 dark:border-white flex items-center justify-center shadow-md group-hover:scale-110 transition">
                     <div class="w-2.5 h-2.5 bg-gray-900 dark:bg-white rounded-full"></div>
                 </div>
 
-                <!-- CONTENIDO -->
+
                 <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
 
-                    <!-- INFO -->
+                    
                     <div class="space-y-1">
                         <p class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 transition">
                             {{ venta.cliente.nombre }}
@@ -79,7 +76,7 @@
                         </p>
                     </div>
 
-                    <!-- TOTAL + ACCION -->
+                  
                     <div class="flex items-center gap-6">
 
                         <div class="text-right">
@@ -110,7 +107,7 @@
         {% endif %}
     </div>
 
-    <!-- TOTAL -->
+
     {% if total_acumulado %}
     <div class="pt-12 border-t dark:border-gray-700 text-center space-y-3">
         <p class="text-xs uppercase tracking-widest text-gray-400">
@@ -122,7 +119,7 @@
     </div>
     {% endif %}
 
-    <!-- VOLVER -->
+    
     <div class="pt-6">
         <a href="{{ url_for('index') }}"
            class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-black dark:hover:text-white transition group">
